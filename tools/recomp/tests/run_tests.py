@@ -11,6 +11,7 @@ For each test program and build variant:
 Build products go under dump/recomp/ (never in the repo).
 
 Usage: run_tests.py [-k SUBSTR] [--keep]
+Environment: VT3_TEST_ROOT, VT3_PYTHON and VT3_WINE override the local paths/tools.
 """
 import argparse
 import os
