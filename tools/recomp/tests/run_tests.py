@@ -25,11 +25,13 @@ RT = os.path.join(os.path.dirname(HERE), 'rt')
 RECOMP = os.environ.get('VT3_RECOMP') or os.path.join(HERE, '..', 'recomp.py')
 # VT3_RUNTIME overrides the runtime tree, for example a committed snapshot under dump/recomp/.
 REPO_RUNTIME = os.environ.get('VT3_RUNTIME') or os.path.join(HERE, '..', '..', '..', 'runtime')
-ROOT = '/Users/heath/Virtua Tennis 3/dump/recomp'
-PY = '/Users/heath/Virtua Tennis 3/tools/venv/bin/python'
+ROOT = os.environ.get('VT3_TEST_ROOT') or os.path.join(HERE, '..', '..', '..', 'dump', 'recomp')
+PY = os.environ.get('VT3_PYTHON') or sys.executable
 GCC = 'i686-w64-mingw32-gcc'
 CC = 'clang'
-WINE = '/Users/heath/Virtua Tennis 3/tools/wine/Wine Devel.app/Contents/Resources/wine/bin/wine'
+WINE = os.environ.get('VT3_WINE') or shutil.which('wine')
+if not WINE:
+    sys.exit('Wine not found; install Wine or set VT3_WINE')
 PREFIX = os.path.join(ROOT, 'wineprefix')
 # SDL3 from Homebrew: the runtime's vt3core (platform, renderer, input, audio) links against it,
 # as it does in the game build (dump/recomp/vt3_nocd/build_native.py).
@@ -126,7 +128,7 @@ def build_runtime(objdir):
     shim = os.path.join(REPO_RUNTIME, 'shim')
     adapters = os.path.join(objdir, 'vt3_shim_adapters.c')
     shim_src = shim_sources()
-    r = run(['/Users/heath/Virtua Tennis 3/tools/venv/bin/python', '-I',
+    r = run([PY, '-I',
              os.path.join(RT, 'gen_adapters.py'), shim, adapters] + shim_src)
     if r.returncode:
         sys.exit(f"adapter generation failed:\n{r.stdout.decode()}{r.stderr.decode()}")
