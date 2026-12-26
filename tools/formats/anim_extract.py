@@ -17,17 +17,18 @@ Usage:
     anim_extract.py SKELETON_DIR [OUTDIR] [--raw]
 
 SKELETON_DIR  e.g. .../data1/Resource/Anims/Player
-OUTDIR        default: /Users/heath/Virtua Tennis 3/dump/extracted-en/anims
+OUTDIR        default: <VT3_DUMP>/extracted-en/anims
 --raw         also write each pack entry to OUTDIR/<skeleton>/raw/ as .bin
 """
 import argparse
 import json
 import os
+from dump_paths import extracted_dir
 import re
 import struct
 import sys
 
-DEFAULT_OUT = "/Users/heath/Virtua Tennis 3/dump/extracted-en/anims"
+DEFAULT_OUT = extracted_dir("anims")
 RECORD = 48  # anim.db record size for the 48-byte variant
 MAGIC_COUNT = 4
 
