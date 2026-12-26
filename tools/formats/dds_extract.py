@@ -15,7 +15,7 @@ Usage:
     dds_extract.py ARCHIVE [OUTDIR] [--png] [--limit N]
 
 ARCHIVE   path to a .xpac file, for example .../data1/Resource/game.xpac
-OUTDIR    default: /Users/heath/Virtua Tennis 3/dump/extracted-en/textures/<archive>
+OUTDIR    default: <VT3_DUMP>/extracted-en/textures/<archive>
 --png     also convert each DDS to PNG with ffmpeg (top mip only)
 --limit   stop after N DDS files (for testing)
 
@@ -33,8 +33,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import capx  # noqa: E402
+from dump_paths import extracted_dir  # noqa: E402
 
-DEFAULT_OUT = "/Users/heath/Virtua Tennis 3/dump/extracted-en/textures"
+DEFAULT_OUT = extracted_dir("textures")
 MAGIC = b"DDS \x7c\x00\x00\x00"
 HEADER_BYTES = 128  # 4-byte magic + 124-byte header
 
