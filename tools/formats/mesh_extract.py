@@ -31,7 +31,7 @@ Usage:
     mesh_extract.py GAME_XPAC ENTRY [OUTDIR] [--report]
 
 ENTRY    payload index in game.xpac (for example 696)
-OUTDIR   default: /Users/heath/Virtua Tennis 3/dump/extracted-en/meshes
+OUTDIR   default: <VT3_DUMP>/extracted-en/meshes
 --report print the per-block analysis only
 """
 import argparse
@@ -43,8 +43,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import capx  # noqa: E402
+from dump_paths import extracted_dir  # noqa: E402
 
-DEFAULT_OUT = "/Users/heath/Virtua Tennis 3/dump/extracted-en/meshes"
+DEFAULT_OUT = extracted_dir("meshes")
 STRIDES = list(range(16, 49, 4))
 RUN_LIMIT = 0x2000
 
