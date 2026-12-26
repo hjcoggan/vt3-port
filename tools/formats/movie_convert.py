@@ -10,7 +10,7 @@ Usage:
     movie_convert.py SFD [OUTDIR] [--probe] [--crf N]
 
 SFD      path to a .sfd file
-OUTDIR   default: /Users/heath/Virtua Tennis 3/dump/extracted-en/movies
+OUTDIR   default: <VT3_DUMP>/extracted-en/movies
 --probe  print the ffprobe stream summary and exit
 --crf    H.264 quality (default 18; lower is better)
 
@@ -18,11 +18,12 @@ Output is H.264 (libx264, yuv420p) with AAC audio, for playback on macOS and And
 """
 import argparse
 import os
+from dump_paths import extracted_dir
 import shutil
 import subprocess
 import sys
 
-DEFAULT_OUT = "/Users/heath/Virtua Tennis 3/dump/extracted-en/movies"
+DEFAULT_OUT = extracted_dir("movies")
 
 
 def probe(path):

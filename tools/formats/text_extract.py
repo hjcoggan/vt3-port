@@ -14,14 +14,15 @@ Not handled here:
 Usage:
     text_extract.py FILE [FILE ...] [--outdir DIR]
 
-Default OUTDIR: /Users/heath/Virtua Tennis 3/dump/extracted-en/text
+Default OUTDIR: <VT3_DUMP>/extracted-en/text
 Only English content is converted; other language files are skipped by the caller.
 """
 import argparse
 import os
+from dump_paths import extracted_dir
 import sys
 
-DEFAULT_OUT = "/Users/heath/Virtua Tennis 3/dump/extracted-en/text"
+DEFAULT_OUT = extracted_dir("text")
 
 
 def decode(data):

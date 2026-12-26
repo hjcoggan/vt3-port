@@ -15,7 +15,7 @@ Outputs, per archive entry:
 Usage:
     se_extract.py ARCHIVE [OUTDIR] [--wav]
 
-Default OUTDIR: /Users/heath/Virtua Tennis 3/dump/extracted-en/sound/SE
+Default OUTDIR: <VT3_DUMP>/extracted-en/sound/SE
 """
 import argparse
 import os
@@ -26,9 +26,10 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import capx  # noqa: E402
+from dump_paths import extracted_dir  # noqa: E402
 import cri_utf  # noqa: E402
 
-DEFAULT_OUT = "/Users/heath/Virtua Tennis 3/dump/extracted-en/sound/SE"
+DEFAULT_OUT = extracted_dir("sound/SE")
 
 
 def find_tables(table, want, out):

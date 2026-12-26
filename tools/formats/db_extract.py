@@ -23,16 +23,17 @@ Other tables in the same folder:
 Usage:
     db_extract.py FILE --record-size N [OUTDIR]
 
-Default OUTDIR: /Users/heath/Virtua Tennis 3/dump/extracted-en/database
+Default OUTDIR: <VT3_DUMP>/extracted-en/database
 """
 import argparse
 import json
 import os
+from dump_paths import extracted_dir
 import re
 import struct
 import sys
 
-DEFAULT_OUT = "/Users/heath/Virtua Tennis 3/dump/extracted-en/database"
+DEFAULT_OUT = extracted_dir("database")
 
 
 def export(path, record_size):
